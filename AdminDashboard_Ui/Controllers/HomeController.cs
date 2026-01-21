@@ -1,0 +1,91 @@
+using System.Diagnostics;
+using AdminDashboard_Ui.Models;
+using Microsoft.AspNetCore.Mvc;
+
+namespace AdminDashboard_Ui.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly ApplicationDbContext _context;
+        public HomeController(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+        public IActionResult Index()
+        {
+            return View();
+        }
+        public IActionResult Registration()
+        {
+            return View();
+        }
+        public IActionResult Dashboard()
+        {
+            var data = _context.Products.ToList();
+            return View(data);
+        }
+        public IActionResult Passwordincorrect()
+        {
+            return View();
+        }
+
+        public IActionResult UserNotFound()
+        {
+            return View();
+        }
+        public IActionResult ExistingUserFound()
+        {
+            return View();
+        }
+       
+
+
+        [HttpPost]
+        public IActionResult RegistraUser(string username, string email, string password, string confirmpassword)
+        {
+           if (password != confirmpassword)
+            {
+                return View("Passwordincorrect");
+            }
+
+           var existingUser = _context.Users.FirstOrDefault(u => u.Name == username || u.Email == email);
+              
+            if (existingUser != null)
+            {
+                 return View("ExistingUserFound");
+            }
+
+            _context.Users.Add(new Users
+            {
+                Name = username,
+                Email = email,
+                Password = password,
+                Role = "User"
+            });
+            _context.SaveChanges();
+
+
+            return RedirectToAction("Index");
+        }
+
+        
+
+
+        [HttpPost]
+        public IActionResult Login(string username, string password)
+        {
+            var user = _context.Users.FirstOrDefault(u => u.Name == username);
+            
+            if (user == null)
+            {
+               return RedirectToAction("UserNotFound");
+            }
+            if (user.Password != password)
+            {
+               return RedirectToAction("Passwordincorrect");
+            }
+               return RedirectToAction("Dashboard");
+
+        }
+    }
+}

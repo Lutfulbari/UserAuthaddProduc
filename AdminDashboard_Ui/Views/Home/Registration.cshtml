@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Registration Page";
+}
+
+
+<div class="text-center">
+    <h1 class="display-3">Registration</h1>
+</div>
+
+<div class="text-xl-start" >
+
+<form asp-controller="Home" asp-action="RegistraUser" method="post">
+    <div class="mb-3 align-content-around">
+        <label for="username" class="form-label">UserName</label>
+            <input type="text" name="username" class="form-control" id="username" placeholder="Write Your Username" required />
+    </div>
+  
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+            <input type="email" name="email" class="form-control" id="email" placeholder="Write Your Email" required />
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" id="password" placeholder="Write Your Password" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="confirmPassword" class="form-label">Confirm Password</label>
+        <input type="password" name="confirmPassword" class="form-control" id="confirmPassword" placeholder="Write Your Confirm Password" required />
+    </div>
+ 
+       <button type="submit" class="btn btn-primary">Register</button>
+
+    </form>
+
+</div>

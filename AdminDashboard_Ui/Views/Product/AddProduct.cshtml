@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "Add Product";
+}
+
+
+<div class="text-center text-capitalize">
+    <h1 class="display-6 text-capitalize"> Product Pages </h1>
+</div>
+
+
+<from asp-controller="Product" asp-action="AddProductItem" method="post">
+    
+    <div class="mb-3 align-content-around">
+            <label for="productname" class="form-label">Product Name</label>
+        <input type="text" name="productname" class="form-control" id="productname" placeholder="Write Your productname" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="descrition" class="form-label">Descrition</label>
+        <input type="text" name="descrition" class="form-control" id="descrition" placeholder="Write Your descrition" required />
+    </div>
+    <div class="mb-3">
+        <label for="price" class="form-label">Price</label>
+        <input type="text" name="price" class="form-control" id="price" placeholder="Write Your price" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="color" class="form-label">Color</label>
+        <input type="text" name="color" class="form-control" id="color" placeholder="Write Your Confirm color" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Add Your Product </button>
+
+</from>
+
+
+
+
+
+

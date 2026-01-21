@@ -1,0 +1,66 @@
+﻿@model List<AdminDashboard_Ui.Models.Products>
+
+    @{
+        ViewData["Title"] = "Dashboard";
+    }
+
+
+<div class="text-center text-capitalize">
+    <h1 class="display-6 text-capitalize">Dashboard</h1>
+</div>
+
+<div>
+    <p class="text-center">Welcome to the Admin Dashboard! Here you can manage products </p>
+</div>
+
+<a asp-controller="product" asp-action="AddProduct" class="btn btn-success mb-3">Add new Product</a>
+
+
+<div>
+    <h2 class="text-center text-capitalize">Product List</h2>
+
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Product ID</th>
+                <th>ProductName</th>
+                <th>Description</th>
+                <th>Price</th>
+                <th>Color</th>
+                <th>Delete</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            @{
+                if (Model == null || !Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center">No products available.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var product in Model)
+                        {
+                            <tr>
+                                <td>@product.ProductId</td>
+                                <td>@product.ProductName</td>
+                                <td>@product.Description</td>
+                                <td>@product.Price.ToString("C")</td>
+                                <td>@product.Color</td>
+                                 <td><a asp-controller="Product" asp-action="DeletProduct" class="btn btn-danger" asp-route-productid="@product.ProductId" >Delete</a></td>
+                            <td><a asp-controller="Product" asp-action="DeletProduct" class="btn btn-danger" asp-route-productid="@product.ProductId">Update</a></td>
+                            </tr>
+                        }
+                    
+                }
+            }
+
+
+           
+        </tbody>
+        </table>
+</div>
